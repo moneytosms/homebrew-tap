@@ -1,9 +1,9 @@
-# Template for the Homebrew cask. The release workflow fills in 0.1.1 and
-# a1438dafe785db6b3dab3b08290ae80e6906d1d4ff6e8c353455fd06424836ca and publishes it to github.com/moneytosms/homebrew-tap, so users run:
+# Template for the Homebrew cask. The release workflow fills in 0.1.2 and
+# 1742d333a016179edccf7f26c50ffbdc74702f152520f7043491e15c62e57a26 and publishes it to github.com/moneytosms/homebrew-tap, so users run:
 #   brew install --cask moneytosms/tap/mochi
 cask "mochi" do
-  version "0.1.1"
-  sha256 "a1438dafe785db6b3dab3b08290ae80e6906d1d4ff6e8c353455fd06424836ca"
+  version "0.1.2"
+  sha256 "1742d333a016179edccf7f26c50ffbdc74702f152520f7043491e15c62e57a26"
 
   url "https://github.com/moneytosms/mochi/releases/download/v#{version}/Mochi.dmg"
   name "Mochi"
@@ -15,14 +15,15 @@ cask "mochi" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Mochi.app"
 
   # Mochi isn't notarized yet, so clear the quarantine flag to let it open normally.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Mochi.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "/Applications/Mochi.app"],
+        must_succeed: false
   end
 
   uninstall quit:       "dev.moneytosms.mochi",
